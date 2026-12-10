@@ -1,7 +1,7 @@
 const products = {
   coldbrew: { name: "Velvet Cold Brew", price: 189 },
   cappuccino: { name: "Cloud Nine Cappuccino", price: 169 },
-  coke: { name: "Chilled Coke Classic", price: 79 },
+  mocktail: { name: "Citrus Ginger Mocktail", price: 99 },
   latte: { name: "Caramel Cold Latte", price: 199 },
   burger: { name: "The Bawarchi Smash", price: 299 },
   sandwich: { name: "Garden Club Sandwich", price: 229 },
@@ -13,11 +13,11 @@ const products = {
 
 const pourStages = [
   {
-    title: "01 • CHILLED COKE & FIZZ",
-    price: "₹79",
-    desc: "Ice-cold fizz poured over crystal ice for an instant, crisp refreshment.",
-    img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=1400&q=90",
-    alt: "Chilled Coke with ice"
+    title: "01 • CITRUS GINGER MOCKTAIL",
+    price: "₹99",
+    desc: "Fresh lime, ginger fizz and mint served over ice for a crisp, unbranded refreshment.",
+    img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1400&q=90",
+    alt: "Chilled citrus ginger mocktail in a glass"
   },
   {
     title: "02 • BAWARCHI SMASH BURGER",
@@ -153,7 +153,6 @@ function closeCart() {
   if (backdrop) backdrop.classList.remove("open");
 }
 
-// Auto-rotating showcase across Coke, Burger, Sandwich & Fries
 const moments = document.querySelectorAll(".pour-moment");
 const pourPhoto = document.getElementById("pourPhoto");
 const pourPhotoTitle = document.getElementById("pourPhotoTitle");
@@ -187,7 +186,6 @@ setInterval(() => {
   setPourMoment((activePourIndex + 1) % pourStages.length);
 }, 3500);
 
-// Wire quick-add buttons
 document.querySelectorAll(".quick-add[data-id]").forEach((btn) => {
   btn.addEventListener("click", () => add(btn.dataset.id));
 });
