@@ -7,6 +7,21 @@ const products = {
   fries: { name: "Truffle Dust Fries", price: 149 }
 };
 
+const pourStages = [
+  {
+    img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1400&q=90",
+    alt: "Rich espresso and specialty coffee pour"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=90",
+    alt: "Silky steamed coffee texture in cup"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1400&q=90",
+    alt: "Warm cafe table ready for guests"
+  }
+];
+
 let cart = {};
 
 function dismissPreloader() {
@@ -117,6 +132,25 @@ function closeCart() {
   if (backdrop) backdrop.classList.remove("open");
 }
 
+// Pour craft stage switcher
+const moments = document.querySelectorAll(".pour-moment");
+const pourPhoto = document.getElementById("pourPhoto");
+
+function setPourMoment(index) {
+  const stage = pourStages[index];
+  if (!stage) return;
+  moments.forEach((m, i) => m.classList.toggle("active", i === index));
+  if (pourPhoto) {
+    pourPhoto.src = stage.img;
+    pourPhoto.alt = stage.alt;
+  }
+}
+
+moments.forEach((moment, idx) => {
+  moment.addEventListener("click", () => setPourMoment(idx));
+});
+
+// Wire quick-add buttons
 document.querySelectorAll(".quick-add[data-id]").forEach((btn) => {
   btn.addEventListener("click", () => add(btn.dataset.id));
 });
@@ -174,34 +208,22 @@ if (window.gsap && window.ScrollTrigger) {
     clearProps: "transform"
   });
 
-  gsap.from(".hero-art", {
-    y: 35,
+  gsap.from(".hero-luxury-frame", {
+    y: 30,
     opacity: 0,
-    duration: 1.1,
+    duration: 1.05,
     delay: 0.15,
     clearProps: "transform"
   });
 
-  gsap.to("#pourStream", {
-    height: "43%",
-    ease: "none",
-    scrollTrigger: {
+  moments.forEach((_, idx) => {
+    ScrollTrigger.create({
       trigger: ".pour-section",
-      start: "top top",
-      end: "bottom bottom",
-      scrub: 1
-    }
-  });
-
-  gsap.to("#cupCoffee", {
-    height: "72%",
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".pour-section",
-      start: "top top",
-      end: "bottom bottom",
-      scrub: 1
-    }
+      start: `${idx * 28 + 10}% center`,
+      end: `${(idx + 1) * 28 + 10}% center`,
+      onEnter: () => setPourMoment(idx),
+      onEnterBack: () => setPourMoment(idx)
+    });
   });
 
   gsap.to(".sizzle-image img", {
