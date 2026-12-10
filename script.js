@@ -1,28 +1,49 @@
 const products = {
   coldbrew: { name: "Velvet Cold Brew", price: 189 },
   cappuccino: { name: "Cloud Nine Cappuccino", price: 169 },
+  coke: { name: "Chilled Coke Classic", price: 79 },
+  latte: { name: "Caramel Cold Latte", price: 199 },
   burger: { name: "The Bawarchi Smash", price: 299 },
   sandwich: { name: "Garden Club Sandwich", price: 229 },
-  cake: { name: "Midnight Chocolate", price: 179 },
-  fries: { name: "Truffle Dust Fries", price: 149 }
+  fries: { name: "Truffle Dust Fries", price: 149 },
+  nachos: { name: "Loaded Cheesy Bites", price: 159 },
+  panini: { name: "Paneer Tikka Panini", price: 219 },
+  cake: { name: "Midnight Chocolate", price: 179 }
 };
 
 const pourStages = [
   {
-    img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1400&q=90",
-    alt: "Rich espresso and specialty coffee pour"
+    title: "01 • CHILLED COKE & FIZZ",
+    price: "₹79",
+    desc: "Ice-cold fizz poured over crystal ice for an instant, crisp refreshment.",
+    img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=1400&q=90",
+    alt: "Chilled Coke with ice"
   },
   {
-    img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=90",
-    alt: "Silky steamed coffee texture in cup"
+    title: "02 • BAWARCHI SMASH BURGER",
+    price: "₹299",
+    desc: "Seared patty, melted cheddar, crisp lettuce and house sauce on a toasted bun.",
+    img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=90",
+    alt: "The Bawarchi Smash burger"
   },
   {
-    img: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1400&q=90",
-    alt: "Warm cafe table ready for guests"
+    title: "03 • GARDEN CLUB SANDWICH",
+    price: "₹229",
+    desc: "Golden toasted bread layered with fresh greens, fillings and crisp bite.",
+    img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1400&q=90",
+    alt: "Garden Club Sandwich"
+  },
+  {
+    title: "04 • TRUFFLE DUST FRIES",
+    price: "₹149",
+    desc: "Golden cut potatoes seasoned with herbs and savoury finish, served hot.",
+    img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1400&q=90",
+    alt: "Truffle Dust Fries"
   }
 ];
 
 let cart = {};
+let activePourIndex = 0;
 
 function dismissPreloader() {
   const preloader = document.getElementById("preloader");
@@ -132,23 +153,39 @@ function closeCart() {
   if (backdrop) backdrop.classList.remove("open");
 }
 
-// Pour craft stage switcher
+// Auto-rotating showcase across Coke, Burger, Sandwich & Fries
 const moments = document.querySelectorAll(".pour-moment");
 const pourPhoto = document.getElementById("pourPhoto");
+const pourPhotoTitle = document.getElementById("pourPhotoTitle");
+const pourPhotoPrice = document.getElementById("pourPhotoPrice");
+const pourStageDesc = document.getElementById("pourStageDesc");
 
 function setPourMoment(index) {
   const stage = pourStages[index];
   if (!stage) return;
+  activePourIndex = index;
+
   moments.forEach((m, i) => m.classList.toggle("active", i === index));
   if (pourPhoto) {
+    pourPhoto.style.opacity = "0.65";
     pourPhoto.src = stage.img;
     pourPhoto.alt = stage.alt;
+    setTimeout(() => {
+      pourPhoto.style.opacity = "1";
+    }, 120);
   }
+  if (pourPhotoTitle) pourPhotoTitle.textContent = stage.title;
+  if (pourPhotoPrice) pourPhotoPrice.textContent = stage.price;
+  if (pourStageDesc) pourStageDesc.textContent = stage.desc;
 }
 
 moments.forEach((moment, idx) => {
   moment.addEventListener("click", () => setPourMoment(idx));
 });
+
+setInterval(() => {
+  setPourMoment((activePourIndex + 1) % pourStages.length);
+}, 3500);
 
 // Wire quick-add buttons
 document.querySelectorAll(".quick-add[data-id]").forEach((btn) => {
@@ -216,18 +253,8 @@ if (window.gsap && window.ScrollTrigger) {
     clearProps: "transform"
   });
 
-  moments.forEach((_, idx) => {
-    ScrollTrigger.create({
-      trigger: ".pour-section",
-      start: `${idx * 28 + 10}% center`,
-      end: `${(idx + 1) * 28 + 10}% center`,
-      onEnter: () => setPourMoment(idx),
-      onEnterBack: () => setPourMoment(idx)
-    });
-  });
-
   gsap.to(".sizzle-image img", {
-    scale: 1.1,
+    scale: 1.08,
     scrollTrigger: {
       trigger: ".sizzle-section",
       start: "top bottom",
